@@ -1,5 +1,6 @@
 package com.example.b5.utils;
 
+import android.app.AlarmManager;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
@@ -11,6 +12,7 @@ import androidx.core.app.NotificationCompat;
 
 import com.example.b5.R;
 import com.example.b5.activities.MyTicketsActivity;
+import com.example.b5.receivers.ReminderReceiver;
 
 /**
  * Helper tạo và hiển thị local notification
@@ -82,6 +84,45 @@ public class NotificationHelper {
                 (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
         if (manager != null) {
             manager.notify(Constants.NOTIFICATION_ID, builder.build());
+        }
+    }
+
+    /**
+     * Đặt alarm nhắc giờ chiếu trước 1 tiếng
+     *
+     * @param context         context
+     * @param requestCode     mã định danh alarm (dùng ticketId.hashCode())
+     * @param showTimeMillis  thời điểm bắt đầu chiếu (milliseconds)
+     * @param movieTitle      tên phim
+     * @param theaterName     tên rạp
+     * @param showTime        giờ chiếu (vd "19:30")
+     */
+    public static void scheduleReminder(Context context, int requestCode,
+                                        long showTimeMillis, String movieTitle,
+                                        String theaterName, String showTime) {
+        long reminderMillis = showTimeMillis - 50 * 60 * 1000; // nhắc trước 50 phút
+        if (reminderMillis <= System.currentTimeMillis()) return; // đã qua giờ
+
+        String title   = "Nhắc giờ chiếu: " + movieTitle;
+        String message = "Phim bắt đầu lúc " + showTime + " tại " + theaterName
+                + ". Còn khoảng 1 tiếng nữa!";
+
+        Intent intent = new Intent(context, ReminderReceiver.class);
+        intent.putExtra(ReminderReceiver.EXTRA_TITLE, title);
+        intent.putExtra(ReminderReceiver.EXTRA_MESSAGE, message);
+
+        PendingIntent pendingIntent = PendingIntent.getBroadcast(
+                context, requestCode, intent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+        );
+
+        AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+        if (alarmManager != null) {
+            // setAlarmClock không cần quyền SCHEDULE_EXACT_ALARM,
+            // luôn fire đúng giờ kể cả khi thiết bị ở Doze mode
+            AlarmManager.AlarmClockInfo clockInfo =
+                    new AlarmManager.AlarmClockInfo(reminderMillis, pendingIntent);
+            alarmManager.setAlarmClock(clockInfo, pendingIntent);
         }
     }
 }

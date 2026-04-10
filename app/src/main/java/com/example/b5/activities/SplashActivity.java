@@ -1,12 +1,18 @@
 package com.example.b5.activities;
 
+import android.Manifest;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 
 import com.example.b5.R;
 import com.example.b5.repositories.AuthRepository;
@@ -22,6 +28,11 @@ public class SplashActivity extends AppCompatActivity {
 
     private static final String PREF_SEEDED = "data_seeded";
 
+    private final ActivityResultLauncher<String> notifPermLauncher =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
+                // Dù user cho phép hay từ chối, vẫn tiếp tục vào app
+            });
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -29,6 +40,21 @@ public class SplashActivity extends AppCompatActivity {
 
         // Tạo notification channel ngay khi app khởi động
         NotificationHelper.createNotificationChannel(this);
+
+        // Xin quyền POST_NOTIFICATIONS (bắt buộc từ Android 13)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                    != PackageManager.PERMISSION_GRANTED) {
+                notifPermLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
+            }
+        }
+
+        // TODO: xóa sau khi test - bắn notification ngay sau 5 giây để kiểm tra
+        new Handler(Looper.getMainLooper()).postDelayed(() ->
+                NotificationHelper.showMovieReminder(this,
+                        "Test thông báo",
+                        "Nếu bạn thấy dòng này thì notification hoạt động bình thường!"),
+                5000);
 
         // Seed dữ liệu mẫu lần đầu tiên chạy app
         seedDataIfFirstTime();
@@ -53,6 +79,9 @@ public class SplashActivity extends AppCompatActivity {
         }
         // Cập nhật posterUrl cho các phim đã seed trước đó
         SeedDataHelper.updatePosterUrls();
+        // TODO: xóa các dòng này sau khi test xong
+        SeedDataHelper.updateShowtimeForTest();
+        SeedDataHelper.addTestMovie();
     }
 
     private void checkLoginState() {

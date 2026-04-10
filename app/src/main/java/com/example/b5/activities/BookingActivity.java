@@ -27,6 +27,7 @@ import com.example.b5.repositories.ShowtimeRepository;
 import com.example.b5.repositories.TicketRepository;
 import com.example.b5.utils.Constants;
 import com.example.b5.utils.FormatUtils;
+import com.example.b5.utils.NotificationHelper;
 import com.google.firebase.Timestamp;
 import com.google.firebase.firestore.FirebaseFirestore;
 
@@ -296,6 +297,17 @@ public class BookingActivity extends AppCompatActivity implements SeatAdapter.On
                 // Cập nhật Firestore: giảm ghế trống + đánh dấu ghế đã đặt
                 showtimeRepository.decreaseAvailableSeats(showtimeId, quantity);
                 showtimeRepository.addBookedSeats(showtimeId, selectedSeats);
+
+                // Hiện thông báo nhắc giờ chiếu ngay sau khi đặt vé thành công
+                try {
+                    String title = "Nhắc giờ chiếu: " + currentMovie.getTitle();
+                    String message = "Phim bắt đầu lúc " + currentShowtime.getShowTime()
+                            + " tại " + currentShowtime.getTheaterName()
+                            + ". Nhớ đến đúng giờ nhé!";
+                    NotificationHelper.showMovieReminder(BookingActivity.this, title, message);
+                } catch (Exception ex) {
+                    android.util.Log.e("BookingActivity", "Lỗi hiện notification: " + ex.getMessage(), ex);
+                }
 
                 progressBar.setVisibility(View.GONE);
                 Toast.makeText(BookingActivity.this,

@@ -28,6 +28,68 @@ public class SeedDataHelper {
     private static final String TAG = "SeedData";
     private static final FirebaseFirestore db = FirebaseFirestore.getInstance();
 
+    /** Thêm phim test + suất chiếu 12:07 ngày 10/04/2026 */
+    public static void addTestMovie() {
+        // Thêm phim
+        Map<String, Object> movie = new HashMap<>();
+        movie.put("id", "movie_test");
+        movie.put("title", "Dune: Part Two");
+        movie.put("description", "Paul Atreides hợp nhất với người Fremen để trả thù những kẻ đã phá hủy gia đình anh, đồng thời đối mặt với số phận trở thành người cứu thế.");
+        movie.put("genre", "Khoa học viễn tưởng / Phiêu lưu");
+        movie.put("duration", 166);
+        movie.put("posterUrl", "https://upload.wikimedia.org/wikipedia/en/5/52/Dune_Part_Two_poster.jpg");
+        movie.put("releaseDate", "01/03/2024");
+        movie.put("rating", 8.5);
+        movie.put("active", true);
+
+        db.collection(Constants.COLLECTION_MOVIES).document("movie_test").set(movie)
+                .addOnSuccessListener(unused -> Log.d(TAG, "Test movie added"))
+                .addOnFailureListener(e -> Log.e(TAG, "Failed to add test movie", e));
+
+        // Suất chiếu = 52 phút kể từ bây giờ → alarm fire sau 2 phút (52 - 50 = 2)
+        Calendar cal = Calendar.getInstance();
+        cal.add(Calendar.MINUTE, 52);
+        cal.set(Calendar.SECOND, 0);
+        cal.set(Calendar.MILLISECOND, 0);
+        String showDate = String.format("%02d/%02d/%04d",
+                cal.get(Calendar.DAY_OF_MONTH), cal.get(Calendar.MONTH) + 1, cal.get(Calendar.YEAR));
+        String showTime = String.format("%02d:%02d",
+                cal.get(Calendar.HOUR_OF_DAY), cal.get(Calendar.MINUTE));
+
+        Map<String, Object> showtime = new HashMap<>();
+        showtime.put("id", "st_test");
+        showtime.put("movieId", "movie_test");
+        showtime.put("theaterId", "theater_cgv");
+        showtime.put("theaterName", "CGV Vincom Center");
+        showtime.put("roomName", "Cinema 1");
+        showtime.put("showDate", showDate);
+        showtime.put("showTime", showTime);
+        showtime.put("startTimestamp", new Timestamp(cal.getTime()));
+        showtime.put("price", 90000.0);
+        showtime.put("availableSeats", 50);
+
+        db.collection(Constants.COLLECTION_SHOWTIMES).document("st_test").set(showtime)
+                .addOnSuccessListener(unused -> Log.d(TAG, "Test showtime added"))
+                .addOnFailureListener(e -> Log.e(TAG, "Failed to add test showtime", e));
+    }
+
+    /** Cập nhật suất chiếu st_9 để test notification (12:00 ngày 10/04/2026) */
+    public static void updateShowtimeForTest() {
+        Calendar cal = Calendar.getInstance();
+        cal.set(2026, Calendar.APRIL, 10, 12, 0, 0);
+        cal.set(Calendar.MILLISECOND, 0);
+
+        java.util.Map<String, Object> updates = new java.util.HashMap<>();
+        updates.put("showDate", "10/04/2026");
+        updates.put("showTime", "12:00");
+        updates.put("startTimestamp", new com.google.firebase.Timestamp(cal.getTime()));
+
+        db.collection(Constants.COLLECTION_SHOWTIMES).document("st_9")
+                .update(updates)
+                .addOnSuccessListener(unused -> Log.d(TAG, "st_9 updated for test"))
+                .addOnFailureListener(e -> Log.e(TAG, "Failed to update st_9", e));
+    }
+
     public static void updatePosterUrls() {
         Map<String, String> posterUrls = new HashMap<>();
         posterUrls.put("movie_avengers", "https://upload.wikimedia.org/wikipedia/en/0/0d/Avengers_Endgame_official_poster.jpg");
