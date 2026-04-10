@@ -1,0 +1,55 @@
+<resources>
+    <string name="app_name">Movie Ticket</string>
+
+    <!-- Auth -->
+    <string name="login">Đăng nhập</string>
+    <string name="register">Đăng ký</string>
+    <string name="logout">Đăng xuất</string>
+    <string name="email">Email</string>
+    <string name="password">Mật khẩu</string>
+    <string name="confirm_password">Xác nhận mật khẩu</string>
+    <string name="full_name">Họ và tên</string>
+    <string name="no_account">Chưa có tài khoản? Đăng ký</string>
+    <string name="have_account">Đã có tài khoản? Đăng nhập</string>
+
+    <!-- Main -->
+    <string name="movies">Phim đang chiếu</string>
+    <string name="my_tickets">Vé của tôi</string>
+    <string name="profile">Tài khoản</string>
+    <string name="no_movies">Chưa có phim nào</string>
+    <string name="no_tickets">Bạn chưa đặt vé nào</string>
+    <string name="no_showtimes">Chưa có suất chiếu</string>
+
+    <!-- Movie detail -->
+    <string name="view_showtimes">Xem lịch chiếu</string>
+    <string name="genre">Thể loại</string>
+    <string name="duration">Thời lượng</string>
+    <string name="rating">Đánh giá</string>
+    <string name="release_date">Ngày ra mắt</string>
+
+    <!-- Booking -->
+    <string name="booking">Đặt vé</string>
+    <string name="confirm_booking">Xác nhận đặt vé</string>
+    <string name="total_price">Tổng tiền</string>
+    <string name="quantity">Số lượng vé</string>
+    <string name="book_ticket">Đặt vé ngay</string>
+    <string name="booking_success">Đặt vé thành công!</string>
+    <string name="booking_confirm_msg">Bạn có chắc muốn đặt vé không?</string>
+    <string name="cancel">Hủy</string>
+    <string name="confirm">Xác nhận</string>
+
+    <!-- Notification -->
+    <string name="notification_channel_id">movie_reminder_channel</string>
+    <string name="notification_channel_name">Nhắc lịch chiếu</string>
+    <string name="notification_channel_desc">Thông báo nhắc giờ chiếu phim</string>
+
+    <!-- Errors -->
+    <string name="error_empty_email">Vui lòng nhập email</string>
+    <string name="error_invalid_email">Email không hợp lệ</string>
+    <string name="error_empty_password">Vui lòng nhập mật khẩu</string>
+    <string name="error_password_length">Mật khẩu tối thiểu 6 ký tự</string>
+    <string name="error_password_mismatch">Mật khẩu xác nhận không khớp</string>
+    <string name="error_empty_name">Vui lòng nhập họ và tên</string>
+    <string name="error_generic">Đã xảy ra lỗi. Vui lòng thử lại</string>
+    <string name="error_no_seats">Không đủ ghế trống</string>
+</resources>

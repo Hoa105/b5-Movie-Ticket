@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="100dp"
+    android:height="150dp"
+    android:viewportWidth="100"
+    android:viewportHeight="150">
+
+    <!-- Nền xám tối -->
+    <path
+        android:fillColor="#2A2A2A"
+        android:pathData="M0,0 L100,0 L100,150 L0,150 Z" />
+
+    <!-- Icon play button đơn giản -->
+    <path
+        android:fillColor="#555555"
+        android:pathData="M30,50 L70,50 L70,90 L30,90 Z" />
+
+    <path
+        android:fillColor="#888888"
+        android:pathData="M42,60 L42,80 L62,70 Z" />
+
+</vector>

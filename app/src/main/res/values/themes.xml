@@ -1,0 +1,22 @@
+<resources>
+    <style name="Base.Theme.B5" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryVariant">@color/colorPrimaryVariant</item>
+        <item name="colorOnPrimary">@color/colorOnPrimary</item>
+        <item name="colorSecondary">@color/colorSecondary</item>
+        <item name="colorOnSecondary">@color/colorOnSecondary</item>
+        <item name="android:colorBackground">@color/colorBackground</item>
+        <item name="colorSurface">@color/colorSurface</item>
+        <item name="colorOnSurface">@color/colorOnSurface</item>
+        <item name="android:statusBarColor">@color/colorBackground</item>
+        <item name="android:navigationBarColor">@color/colorBackground</item>
+    </style>
+
+    <style name="Theme.B5" parent="Base.Theme.B5" />
+
+    <!-- Toolbar style -->
+    <style name="Widget.B5.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@color/colorBackground</item>
+        <item name="titleTextColor">@color/colorTextPrimary</item>
+    </style>
+</resources>
